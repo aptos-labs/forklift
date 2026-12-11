@@ -13,12 +13,7 @@ import {
 } from "fs";
 import path, { join } from "path";
 import { tmpdir } from "os";
-import {
-  Account,
-  Ed25519PrivateKey,
-  PrivateKey,
-  PrivateKeyVariants,
-} from "@aptos-labs/ts-sdk";
+import { Ed25519PrivateKey } from "@aptos-labs/ts-sdk/crypto";
 import yaml from "js-yaml";
 import { parse as parseToml } from "smol-toml";
 import assert from "assert";
@@ -545,15 +540,11 @@ class Harness {
    */
   initCliProfile(profile_name: string, privateKey?: string): void {
     const privKey = privateKey
-      ? new Ed25519PrivateKey(
-          PrivateKey.formatPrivateKey(privateKey, PrivateKeyVariants.Ed25519),
-        )
+      ? new Ed25519PrivateKey(privateKey, false)
       : Ed25519PrivateKey.generate();
 
     const pubKey = privKey.publicKey();
-    const addr = Account.fromPrivateKey({
-      privateKey: privKey,
-    }).accountAddress.toString();
+    const addr = pubKey.authKey().derivedAddress().toString();
 
     let profile = {
       network: this.network,
