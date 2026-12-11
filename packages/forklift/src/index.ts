@@ -1,2 +1,2 @@
-export * from "./harness";
-export * from "./util";
+export * from "./harness.js";
+export * from "./util.js";

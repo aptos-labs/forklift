@@ -6,11 +6,16 @@ module.exports = {
   roots: ['<rootDir>/src'],
   testMatch: ['**/tests/**/*.ts', '**/?(*.)+(spec|test).ts'],
   transform: {
-    '^.+\\.ts$': ['ts-jest', {
+    '^.+\\.[tj]sx?$': ['ts-jest', {
       tsconfig: {
-        types: ['jest', 'node']
-      }
+        types: ['jest', 'node'],
+        allowJs: true,
+        module: 'commonjs',
+        esModuleInterop: true,
+        isolatedModules: true,
+      },
     }],
   },
+  transformIgnorePatterns: [],
   testTimeout: 120000 // 120 seconds for integration tests
 };

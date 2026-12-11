@@ -4,6 +4,13 @@
   "description": "TypeScript framework for developing, testing, and scripting Aptos Move smart contracts",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
     "dist",
     "src",
@@ -36,7 +43,7 @@
     "url": "https://github.com/aptos-labs/forklift/issues"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",
@@ -48,7 +55,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@aptos-labs/ts-sdk": "^5.1.6",
+    "@aptos-labs/ts-sdk": "^8.0.2",
     "js-yaml": "^4.1.1",
     "smol-toml": "^1.6.0",
     "sync-fetch": "^0.6.0"
